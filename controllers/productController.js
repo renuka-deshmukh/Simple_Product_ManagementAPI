@@ -7,8 +7,28 @@ const getAllProducts = (req, res) => {
 }
 
 const getProductById = (req, res) => {
+    const productId = parseInt(req.params.productId)
+    const categoryId = parseInt(req.params.categoryId) 
 
+    const cat = categories.find((c) => c.id === categoryId)
+    if (!cat) {
+        return res.status(404).send({ msg: "Category not found" })
+    }
+
+    const product = products.find(
+        (p) => p.id === productId && p.categoryID === categoryId
+    )
+
+    if (!product) {
+        return res.status(404).send({ msg: "Product not found in this category" })
+    }
+
+    res.status(200).send({
+        ...product,
+        category: cat
+    })
 }
+
 function createProduct(req, res){
     cat = categories.find((c)=> c.id == req.body.categoryID)
     console.log(cat)
@@ -29,8 +49,13 @@ function createProduct(req, res){
     }
 
 }
+
+function deleteProduct(){
+
+}
 module.exports ={
     getAllProducts,
     getProductById,
-    createProduct
+    createProduct,
+    deleteProduct
 }

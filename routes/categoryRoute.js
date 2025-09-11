@@ -6,6 +6,7 @@ const router = express.Router()
 router.get('/getAllCategories', categoryController.getAllCategories)
 router.get('/getCategoryById/:ID', categoryController.getCategoryById)
 router.post("/createCategory",categoryController.createCategory)
+router.delete("/deleteCategory/:ID",categoryController.deleteCategory)
 
 module.exports = router
 
