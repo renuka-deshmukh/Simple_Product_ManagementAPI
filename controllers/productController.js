@@ -54,7 +54,8 @@ function createProduct(req, res) {
             description: req.body.description,
             price: req.body.price,
             stock: req.body.stock,
-            categoryID: cat.id
+            categoryID: cat.id,
+            brandID: brand.id
         }
         products.push(newProduct)
         res.status(200).send({ msg: "Product added Successfully..." })
